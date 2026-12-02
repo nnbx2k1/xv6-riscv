@@ -110,3 +110,16 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+extern uint64 syscall_counts[];
+
+uint64
+sys_getcount(void)
+{
+  int num;
+
+  argint(0, &num);
+  if(num <= 0 || num > 23)
+    return -1;
+  return syscall_counts[num];
+}
