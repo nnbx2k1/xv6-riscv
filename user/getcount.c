@@ -31,11 +31,12 @@ main(int argc, char *argv[])
     "mkdir",     // 20
     "close",     // 21
     "sync",      // 22
-    "getcount"   // 23
+    "getcount",   // 23
+    "traduire",   //24
   };
 
   printf("Syscall counts:\n");
-  for (int i = 1; i <= SYS_getcount; i++) {
+  for (int i = 1; i <= SYS_traduire; i++) {
     printf("%d (%s): %d\n", i, names[i], getcount(i));
   }
 

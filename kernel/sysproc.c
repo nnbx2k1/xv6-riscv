@@ -119,7 +119,26 @@ sys_getcount(void)
   int num;
 
   argint(0, &num);
-  if(num <= 0 || num > 23)
+  if(num <= 0 || num > 24)
     return -1;
   return syscall_counts[num];
+}
+
+
+uint64
+sys_traduire(void)
+{
+  pagetable_t pagetable = myproc()->pagetable;
+  uint64 virtual_adress;
+  argaddr(0,&virtual_adress);
+
+  uint64 frame = walkaddr(pagetable,virtual_adress);
+  if (!frame)
+  {
+    return -1;
+  }
+
+  uint64 offset = (PGSIZE - 1) & virtual_adress;
+  
+  return frame + offset;
 }

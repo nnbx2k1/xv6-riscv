@@ -26,6 +26,7 @@ int pause(int);
 int uptime(void);
 int sync(void);
 int getcount(int);
+int traduire(int*);
 
 // ulib.c
 int stat(const char *, struct stat *);
